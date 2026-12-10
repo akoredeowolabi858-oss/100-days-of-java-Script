@@ -63,7 +63,7 @@ for (let index = 0; index < studentNumber; index++) {
   for (let quizScores = 0; quizScores < quizNumber; quizScores++) {
     row += "\t" + studentArray[index][quizScores];
   }
-  row += "\t" + averageOfStudent[index].toFixed(1);
+  row += "\t" + averageOfStudent[index];
   console.log(row);
 }
 
@@ -71,9 +71,9 @@ console.log("===================================================\n");
 
 console.log("Quiz Averages: ");
 for (let index = 1; index <= average.length; index++) {
-  console.log("\tQZ" + index + ": " + average[index - 1].toFixed(1));
+  console.log("\tQZ" + index + ": " + average[index - 1]);
 }
 
 console.log("\nBest Quiz: ");
-console.log("\tQZ" + largestIndex + " (" + largest.toFixed(1) + ")");
+console.log("\tQZ" + largestIndex + " (" + largest + ")");
 
