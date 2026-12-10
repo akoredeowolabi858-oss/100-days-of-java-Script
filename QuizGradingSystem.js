@@ -1,16 +1,16 @@
 const prompt = require("prompt-sync")();
-studentAmount = Number(prompt("Enter Number Of Students: "));
-quizAmount = Number(prompt("Enter Number Of Quizes: "));
+numbersOfStudent = Number(prompt("Enter Number Of Students: "));
+numbersOfQuiz = Number(prompt("Enter Number Of Quizes: "));
 studentArray = [];
 sumOfStudent = 0;
 averageOfStudent = [];
 average = [];
 
-for (indexOfStudent = 0;indexOfStudent<studentAmount; indexOfStudent++){
+for (indexOfStudent = 0;indexOfStudent<numbersOfStudent; indexOfStudent++){
     quizArray = [];
     sumOfStudent=0;
     console.log (`==========Student ${indexOfStudent+1}==========`)
-    for (indexOfQuiz = 0; indexOfQuiz<quizAmount; indexOfQuiz++){
+    for (indexOfQuiz = 0; indexOfQuiz<numbersOfQuiz; indexOfQuiz++){
         while(true){
         score = Number(prompt(`Enter Score for Quiz ${indexOfQuiz+1}: `));
         if (score>100 || score<0 || isNaN(score)){
@@ -22,15 +22,15 @@ for (indexOfStudent = 0;indexOfStudent<studentAmount; indexOfStudent++){
         quizArray[indexOfQuiz] = score;
         sumOfStudent += score
     }
-    averageOfStudent[indexOfStudent] = sumOfStudent/quizAmount;
+    averageOfStudent[indexOfStudent] = sumOfStudent/numbersOfQuiz;
     studentArray[indexOfStudent]=quizArray;
 }
-for (indexOfAverage = 0; indexOfAverage<quizAmount;indexOfAverage++ ){
+for (indexOfAverage = 0; indexOfAverage<numbersOfQuiz;indexOfAverage++ ){
 			sum = 0;
-			  for (indexOfStudent = 0; indexOfStudent < studentAmount; indexOfStudent++){
+			  for (indexOfStudent = 0; indexOfStudent < numbersOfStudent; indexOfStudent++){
 			    sum+= studentArray[indexOfStudent][indexOfAverage];
 			  }
-			  average [indexOfAverage] = sum/studentAmount;
+			  average [indexOfAverage] = sum/numbersOfStudent;
 }
 
 largest = average[0];
@@ -42,25 +42,25 @@ for (index = 1; index< average.length; index++){
 	}
 }
 
-line = "--------------------------------------------"
+design = "--------------------------------------------"
 top = "==========QUIZ REPORT==========\n";
 header = "Student\t";
-for (index = 1; index <=quizAmount; index++){
+for (index = 1; index <=numbersOfQuiz; index++){
 			  header+= `\tQZ${index}`;
 }
 
 header+= `\tAVG`;
 scores =``;
-for (index = 0; index<studentAmount; index++){
+for (index = 0; index<numbersOfStudent; index++){
     scores+=`\nStudent ${index+1}`;
-    for (indexOfQuiz = 0; indexOfQuiz< quizAmount; indexOfQuiz++){
+    for (indexOfQuiz = 0; indexOfQuiz< numbersOfQuiz; indexOfQuiz++){
         scores+=`\t${studentArray[index][indexOfQuiz]}`;
     }
     scores+=`\t${averageOfStudent[index]}`;
 }
 
 bestAverageAndScore = `Quiz Averages:`;
-for (index = 0; index< quizAmount; index++){
+for (index = 0; index< numbersOfQuiz; index++){
     bestAverageAndScore+= `\tQZ${index+1}: ${average[index]}`;
 }
 
@@ -68,8 +68,8 @@ bestScore = `Best Score: Qz${largestIndex}: ${largest}`;
 
 console.log(top)
 console.log(header)
-console.log(line)
+console.log(design)
 console.log(scores)
-console.log(line)
+console.log(design)
 console.log(bestAverageAndScore)
 console.log(bestScore)
